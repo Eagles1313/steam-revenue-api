@@ -1,0 +1,16 @@
+# API
+fastapi==0.168.3
+uvicorn==0.54.0
+pydantic==2.13.5
+
+# model (same versions the model was trained with, so the saved pickle loads cleanly)
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+joblib==1.6.0
+
+# client example and tests
+requests==2.34.2
+httpx2==2.18.1
+pytest==9.1.1

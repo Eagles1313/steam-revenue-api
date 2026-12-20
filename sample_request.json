@@ -1,0 +1,15 @@
+{
+  "genre": "Survival",
+  "is_indie": true,
+  "has_multiplayer": true,
+  "early_access": true,
+  "controller_support": false,
+  "release_year": 2024,
+  "team_size": 8,
+  "price_usd": 19.99,
+  "languages_supported": 6,
+  "file_size_gb": 6.5,
+  "metacritic_score": 78,
+  "wishlists_k": 35.0,
+  "trailer_views_k": 120.0
+}

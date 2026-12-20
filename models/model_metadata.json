@@ -1,0 +1,81 @@
+{
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-20T19:41:50+00:00",
+  "model_type": "Ridge regression (tuned), target = log(revenue in USD millions)",
+  "best_alpha": 10.0,
+  "cv_rmse_log": 0.6749,
+  "test_rmse_log": 0.6779,
+  "test_r2_log": 0.8351,
+  "test_within_2x_pct": 68.2,
+  "n_train": 6400,
+  "n_test": 1600,
+  "input_features": [
+    "genre",
+    "is_indie",
+    "has_multiplayer",
+    "early_access",
+    "controller_support",
+    "release_year",
+    "team_size",
+    "price_usd",
+    "languages_supported",
+    "file_size_gb",
+    "metacritic_score",
+    "wishlists_k",
+    "trailer_views_k"
+  ],
+  "genres": [
+    "Action",
+    "Adventure",
+    "Horror",
+    "Platformer",
+    "Puzzle",
+    "RPG",
+    "Racing",
+    "Shooter",
+    "Simulation",
+    "Sports",
+    "Strategy",
+    "Survival"
+  ],
+  "training_ranges": {
+    "release_year": [
+      2012.0,
+      2025.0
+    ],
+    "team_size": [
+      1.0,
+      399.0
+    ],
+    "price_usd": [
+      0.0,
+      59.99
+    ],
+    "languages_supported": [
+      1.0,
+      26.0
+    ],
+    "file_size_gb": [
+      0.1,
+      211.2
+    ],
+    "metacritic_score": [
+      30.0,
+      97.0
+    ],
+    "wishlists_k": [
+      0.1,
+      946.8
+    ],
+    "trailer_views_k": [
+      0.3,
+      4108.4
+    ]
+  },
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}
