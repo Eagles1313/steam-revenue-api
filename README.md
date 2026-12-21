@@ -9,7 +9,7 @@ This project deploys my Assignment 1 regression model as a web service. You send
 - **Model:** tuned Ridge regression on log revenue (alpha = 10), unchanged from A1
 - **Test performance (from A1):** RMSE 0.678 on log revenue, R² 0.835, 68% of games predicted within a factor of 2
 - **Deployment:** FastAPI, run locally or in the cloud on Microsoft Azure App Service (bonus)
-- **Live URL:** `https://<your-app>.azurewebsites.net/docs`  ← *fill in after deploying (see Cloud deployment below)*
+- **Live URL:** https://steam-revenue-api-jake-bzc6btbugjb6c3b3.westus3-01.azurewebsites.net/docs (health check: `/health`; an API key is needed for `/predict`)
 
 ---
 
@@ -32,8 +32,8 @@ steam-revenue-api/
 ├── client_example.py       # example client with timeout + retries
 ├── sample_request.json     # example input (used by the deploy script and curl examples)
 ├── requirements.txt
-├── deploy_azure.sh         # one-command cloud deployment to Azure App Service
-└── .python-version         # Python version used for training (3.13)
+├── deploy_azure.sh         # alternative one-command deployment to Azure App Service
+└── .github/workflows/      # GitHub Actions workflow Azure added for continuous deployment
 ```
 
 ---
@@ -250,14 +250,16 @@ The same API runs as a backend web service on **Azure App Service** (Linux, Pyth
 
 1. **Put the project on GitHub:** create a repo and upload everything in this folder (not the zip itself).
 2. **Create the web app:** in the Azure Portal go to **App Services → Create → Web App**:
-   - **Basics:** resource group `steam-revenue-rg`, a unique name, Publish **Code**, Runtime stack **Python 3.13**, OS **Linux**, Region **Canada Central**, pricing plan **Basic B1**
+   - **Basics:** resource group `steam-revenue-rg`, a unique name, Publish **Code**, Runtime stack **Python 3.13**, OS **Linux**, Region **West US 3** (Azure for Students only allows a few regions, which you can check with `az policy assignment list`), pricing plan **Basic B1**
    - **Deployment:** turn on **Continuous deployment**, sign in to GitHub and pick the repo and the `main` branch
    - **Review + create → Create**
 3. **Wait for the first build:** in the GitHub repo, the **Actions** tab shows the build and deploy run. It takes about 5 minutes, and it's done when it shows a green check.
 4. **Configure the app** (in the web app's left menu):
    - **Settings → Environment variables:** add `API_KEY` = a long random string, and `SCM_DO_BUILD_DURING_DEPLOYMENT` = `true`, then **Apply**
-   - **Settings → Configuration → General settings:** Startup Command `python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2`, **Always on** On, **HTTPS Only** On, then **Save**
-   - **Monitoring → Health check:** enable it with path `/health`, then **Save**
+   - **Settings → Configuration:**
+     - **Stack settings** tab: Startup command `python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2`, then **Apply**
+     - **General settings** tab: **Always on** On and **HTTPS Only** On, then **Apply**
+     - **Health check** tab: enable it with path `/health`, then **Apply**
 5. **Test it:** open `https://<app>.azurewebsites.net/health` (it should say `"status": "ok"`), then `/docs` → **Authorize** → paste the key → try `/predict`. Or from a terminal:
    ```bash
    python client_example.py --url https://<app>.azurewebsites.net --key <API_KEY>

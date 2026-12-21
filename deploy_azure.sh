@@ -2,21 +2,21 @@
 # Deploy the Steam revenue API to Azure App Service (Linux).
 #
 # Run it from Azure Cloud Shell (Bash) inside the project folder:
-#     bash deploy_azure.sh                 # Canada Central, B1 plan
-#     bash deploy_azure.sh eastus          # a different region
-#     bash deploy_azure.sh canadacentral F1   # free tier (sleeps when idle, no scale-out)
+#     bash deploy_azure.sh                 # West US 3, B1 plan
+#     bash deploy_azure.sh westus          # a different region
+#     bash deploy_azure.sh westus3 F1      # free tier (sleeps when idle, no scale-out)
 #
 # Running it again redeploys the same app with the same API key.
 
 set -euo pipefail
 
-LOCATION="${1:-canadacentral}"
+LOCATION="${1:-westus3}"
 SKU="${2:-B1}"
 RG="steam-revenue-rg"
 PLAN="steam-revenue-plan"
 STATE_FILE="$HOME/.steam_api_deploy"
 
-trap 'echo; echo "!! Something failed (see the error above)."; echo "   If it mentions a policy, region or RequestDisallowedByAzure, your student subscription"; echo "   does not allow this region. Try another one, e.g.:  bash deploy_azure.sh eastus"' ERR
+trap 'echo; echo "!! Something failed (see the error above)."; echo "   If it mentions a policy, region or RequestDisallowedByAzure, your student subscription"; echo "   does not allow this region. Try another one, e.g.:  bash deploy_azure.sh westus"' ERR
 
 # keep the same app name and API key across reruns
 if [[ -f "$STATE_FILE" ]]; then source "$STATE_FILE"; fi
